@@ -4,23 +4,37 @@
   "private": true,
   "scripts": {
     "dev": "webpack serve --mode development",
-    "build": "webpack --mode production"
+    "build": "webpack --mode production",
+    "test": "jest",
+    "test:watch": "jest --watch"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.0.0",
     "axios": "^1.0.0",
+    "motion": "^14.14.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-redux": "^9.0.0",
-    "react-router-dom": "^7.0.0"
+    "react-router-dom": "^7.0.0",
+    "recharts": "^3.11.3",
+    "redux-persist": "^6.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.28.5",
     "@babel/preset-env": "^7.28.5",
     "@babel/preset-react": "^7.28.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "babel-jest": "^30.5.2",
     "babel-loader": "^9.2.1",
+    "copy-webpack-plugin": "^14.0.0",
     "css-loader": "*",
     "html-webpack-plugin": "*",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "knip": "^6.49.0",
+    "mini-css-extract-plugin": "^2.10.2",
     "style-loader": "*",
     "webpack": "*",
     "webpack-cli": "*",

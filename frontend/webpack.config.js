@@ -1,80 +1,121 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const webpack = require("webpack");
 
-module.exports = {
-  entry: "./src/main.jsx",
+// For PWA
+const CopyWebpackPlugin = require("copy-webpack-plugin");
 
-  output: {
-    path: path.resolve(__dirname, "dist"),
-    filename: "assets/[name].[contenthash].js",
-    publicPath: "/",
-    clean: true
-  },
+module.exports = (env, argv) => {
+  const isProduction = argv.mode === "production";
 
-  resolve: {
-    extensions: [".js", ".jsx"]
-  },
+  return {
+    entry: "./src/main.jsx",
 
-  // module: {
-  //   rules: [
-  //     {
-  //       test: /\.jsx?$/,
-  //       exclude: /node_modules/,
-  //       use: "babel-loader"
-  //     },
-  //     {
-  //       test: /\.css$/,
-  //       use: ["style-loader", "css-loader"]
-  //     },
-  //     {
-  //       test: /\.(png|jpg|jpeg|svg|webp)$/i,
-  //       type: "asset/resource"
-  //     }
-  //   ]
-  // },
-
-  module: {
-  rules: [
-    {
-      test: /\.jsx?$/,
-      exclude: /node_modules/,
-      use: {
-        loader: "babel-loader"
-      }
+    output: {
+      path: path.resolve(__dirname, "dist"),
+      filename: "assets/[name].[contenthash].js",
+      publicPath: "/",
+      clean: true,
     },
-    {
-      test: /\.css$/,
-      use: ["style-loader", "css-loader"]
+
+    resolve: {
+      extensions: [".js", ".jsx"],
     },
-    {
-      test: /\.(png|jpe?g|gif|svg|webp)$/i,
-      type: "asset/resource"
-    }
-  ]
-}, 
 
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: "./public/index.html"
-    })
-  ],
+    module: {
+      rules: [
+        {
+          test: /\.jsx?$/,
+          exclude: /node_modules/,
+          use: {
+            loader: "babel-loader",
+          },
+        },
+        {
+          test: /\.css$/,
+          use: [
+            isProduction ? MiniCssExtractPlugin.loader : "style-loader",
+            "css-loader",
+          ],
+        },
+        {
+          test: /\.(png|jpe?g|gif|svg|webp)$/i,
+          type: "asset/resource",
+        },
+      ],
+    },
 
-  devServer: {
-    port: 3000,
-    historyApiFallback: true,
-    hot: true,
-    proxy: [
-      {
-        context: ["/api"],
-        target: "http://localhost:4000",
-        changeOrigin: true
-      }
-    ]
-  },
+    // plugins: [
+    //   new HtmlWebpackPlugin({
+    //     template: "./public/index.html",
+    //   }),
 
-  optimization: {
-    splitChunks: {
-      chunks: "all"
-    }
-  }
+    //   new webpack.DefinePlugin({
+    //     "process.env.API_BASE_URL": JSON.stringify(
+    //       process.env.API_BASE_URL || "/api",
+    //     ),
+    //   }),
+
+    //   ...(isProduction
+    //     ? [
+    //         new MiniCssExtractPlugin({
+    //           filename: "assets/[name].[contenthash].css",
+    //         }),
+    //       ]
+    //     : []),
+    // ],
+
+    plugins: [
+      new HtmlWebpackPlugin({
+        template: "./public/index.html",
+      }),
+
+      new CopyWebpackPlugin({
+        patterns: [
+          {
+            from: path.resolve(__dirname, "public"),
+            to: path.resolve(__dirname, "dist"),
+            globOptions: {
+              ignore: ["**/index.html"],
+            },
+          },
+        ],
+      }),
+
+      new webpack.DefinePlugin({
+        "process.env.API_BASE_URL": JSON.stringify(
+          process.env.API_BASE_URL || "/api",
+        ),
+      }),
+
+      ...(isProduction
+        ? [
+            new MiniCssExtractPlugin({
+              filename: "assets/[name].[contenthash].css",
+            }),
+          ]
+        : []),
+    ],
+
+    devServer: {
+      port: 3000,
+      historyApiFallback: true,
+      hot: true,
+      proxy: [
+        {
+          context: ["/api"],
+          target: "http://localhost:4000",
+          changeOrigin: true,
+        },
+      ],
+    },
+
+    optimization: {
+      runtimeChunk: "single",
+      splitChunks: {
+        chunks: "all",
+      },
+    },
+  };
 };

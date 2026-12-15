@@ -1,0 +1,63 @@
+
+.admin-chart-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+
+.admin-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.admin-chart-header h3 {
+  margin: 0 0 6px;
+  color: #171717;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.admin-chart-header p {
+  margin: 0;
+  color: #737373;
+  font-size: 13px;
+}
+
+.admin-chart-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 340px;
+}
+
+.admin-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  color: #737373;
+  font-size: 14px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .admin-chart-card {
+    padding: 16px;
+  }
+
+  .admin-chart-container {
+    height: 280px;
+  }
+
+  .admin-chart-header h3 {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,39 @@
+
+:root {
+  /* Brand */
+  --color-primary: #f0783c;
+  --color-primary-hover: #dc652b;
+  --color-dark: #343b32;
+
+  /* Text */
+  --color-text: #202124;
+  --color-text-muted: #777;
+  --color-text-light: #e8e8e3;
+
+  /* Surface */
+  --color-background: #fafaf8;
+  --color-surface: #ffffff;
+
+  /* Border */
+  --color-border: #eee;
+  --color-border-input: #ddd;
+
+  /* Feedback */
+  --color-error: #c33;
+  --color-success: #218344;
+  --color-success-background: #e5f5e9;
+
+  /* Typography */
+  --font-family-base: Inter, Arial, sans-serif;
+
+  /* Radius */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 14px;
+  --radius-hero: 20px;
+
+  /* Layout */
+  --container-width: 1120px;
+
+  --radius-sm: 8px;
+}

@@ -1,0 +1,174 @@
+
+.admin-status-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+
+.admin-status-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.admin-status-chart {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  min-width: 0;
+}
+
+.admin-status-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.admin-status-center strong {
+  color: #171717;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.admin-status-center span {
+  margin-top: 4px;
+  color: #737373;
+  font-size: 12px;
+}
+
+.admin-status-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.admin-status-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-status-legend-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.admin-status-legend-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.admin-status-legend-label {
+  overflow: hidden;
+  color: #525252;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-status-legend-value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.admin-status-legend-value strong {
+  color: #171717;
+  font-size: 13px;
+}
+
+.admin-status-legend-value span {
+  min-width: 42px;
+  color: #737373;
+  font-size: 12px;
+  text-align: right;
+}
+
+.admin-status-tooltip {
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-status-tooltip__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #525252;
+  font-size: 13px;
+}
+
+.admin-status-tooltip__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.admin-status-tooltip strong {
+  color: #171717;
+  font-size: 14px;
+}
+
+.admin-status-tooltip p {
+  margin: 4px 0 0;
+  color: #737373;
+  font-size: 12px;
+}
+
+.admin-status-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  color: #737373;
+  font-size: 14px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+@media (max-width: 800px) {
+  .admin-status-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .admin-status-chart {
+    height: 240px;
+  }
+
+  .admin-status-legend {
+    gap: 14px;
+  }
+}
+
+/* @media (max-width: 768px) {
+  .admin-status-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .admin-status-chart {
+    height: 240px;
+  }
+
+  .admin-status-legend {
+    gap: 14px;
+  }
+} */
