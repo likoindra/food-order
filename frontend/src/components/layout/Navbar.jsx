@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -7,9 +8,13 @@ import "../../styles/layout/navbar.css";
 
 export default function Navbar() {
   const cartCount = useSelector(selectCartCount);
-  const { isAuthenticated, isInitializing } = useSelector(
+
+  const { user, isAuthenticated, isInitializing } = useSelector(
     (state) => state.auth,
   );
+
+  const isAdmin = user?.role === "ADMIN";
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const closeMenu = () => setIsMenuOpen(false);
@@ -39,45 +44,48 @@ export default function Navbar() {
         id="navbar-navigation"
         className={`nav-links ${isMenuOpen ? "open" : ""}`}
       >
-        {/* <NavLink to="/" end onClick={closeMenu}>
-          Explore
-        </NavLink>
+        {!isInitializing && (
+          <>
+            {/* <NavLink to="/" end onClick={closeMenu}>
+              Explore
+            </NavLink> */}
 
-        <NavLink to="/orders" onClick={closeMenu}>
-          My Orders
-        </NavLink>
+            <NavLink
+              to="/cart"
+              className="cart-link"
+              onClick={closeMenu}
+            >
+              Cart
+              <span className="cart-count">{cartCount}</span>
+            </NavLink>
 
-        <NavLink to="/cart" className="cart-link" onClick={closeMenu}>
-          Cart
-          <span className="cart-count">{cartCount}</span>
-        </NavLink>
-        <LogoutButton /> */}
+            {isAuthenticated ? (
+              <>
+                <NavLink to="/orders" onClick={closeMenu}>
+                  My Orders
+                </NavLink>
 
-        <NavLink to="/cart" className="cart-link" onClick={closeMenu}>
-          Cart
-          <span className="cart-count">{cartCount}</span>
-        </NavLink>
+                {isAdmin && (
+                  <NavLink to="/admin" onClick={closeMenu}>
+                    Admin Dashboard
+                  </NavLink>
+                )}
 
-        {!isInitializing &&
-          (isAuthenticated ? (
-            <>
-              <NavLink to="/orders" onClick={closeMenu}>
-                My Orders
-              </NavLink>
+                <LogoutButton />
+              </>
+            ) : (
+              <>
+                <NavLink to="/login" onClick={closeMenu}>
+                  Login
+                </NavLink>
 
-              <LogoutButton />
-            </>
-          ) : (
-            <>
-              <NavLink to="/login" onClick={closeMenu}>
-                Login
-              </NavLink>
-
-              <NavLink to="/register" onClick={closeMenu}>
-                Register
-              </NavLink>
-            </>
-          ))}
+                <NavLink to="/register" onClick={closeMenu}>
+                  Register
+                </NavLink>
+              </>
+            )}
+          </>
+        )}
       </nav>
 
       {isMenuOpen && (

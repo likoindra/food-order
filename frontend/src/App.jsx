@@ -1,5 +1,11 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes, useLocation, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
 import { useSelector } from "react-redux";
 
 // import HomePage from "./pages/HomePage";
@@ -47,33 +53,44 @@ const AdminRestaurantPage = lazy(
 const AdminMenusPage = lazy(() => import("./pages/admin/AdminMenusPage"));
 
 function HomeRoute() {
-  const { user, isAuthenticated, isInitializing } = useSelector(
-    (state) => state.auth,
-  );
+  //   const { user, isAuthenticated, isInitializing } = useSelector(
+  //     (state) => state.auth,
+  //   );
 
-  console.log("[HomeRoute Debug]", {
-  userRole: user?.role,
-  isAuthenticated,
-  isInitializing,
-  user,
-});
+  //   console.log("[HomeRoute Debug]", {
+  //   userRole: user?.role,
+  //   isAuthenticated,
+  //   isInitializing,
+  //   user,
+  // });
+
+  //   if (isInitializing) {
+  //     return <PageLoader />;
+  //   }
+
+  //   // Redirect admin to dashboard
+  //   if (isAuthenticated && user?.role === "ADMIN") {
+  //     return <Navigate to="/admin" replace />;
+  //   }
+
+  //   return <HomePage />;
+  // const { user, isAuthenticated } = useSelector((state) => state.auth);
+
+  // if (isAuthenticated && user?.role === "ADMIN") {
+  //   return <Navigate to="/admin" replace />;
+  // }
+
+  const { isInitializing } = useSelector((state) => state.auth);
 
   if (isInitializing) {
     return <PageLoader />;
   }
 
-  // Redirect admin to dashboard
-  if (isAuthenticated && user?.role === "ADMIN") {
-    return <Navigate to="/admin" replace />;
-  }
-
   return <HomePage />;
 }
 
-
 function AppContent() {
   const location = useLocation();
-  
 
   const isAuthPage = ["/login", "/register"].includes(location.pathname);
 

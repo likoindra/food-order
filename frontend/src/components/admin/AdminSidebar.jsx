@@ -1,5 +1,5 @@
 
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "../../styles/admin/admin-sidebar.css";
 
 const navigationItems = [
@@ -66,6 +66,20 @@ export default function AdminSidebar({ isOpen, onClose }) {
               <span>{item.label}</span>
             </NavLink>
           ))}
+
+          <span className="admin-nav-heading">STOREFRONT</span>
+
+          <Link
+            to="/"
+            className="admin-nav-link"
+            onClick={onClose}
+          >
+            <span className="admin-nav-icon" aria-hidden="true">
+              ↗
+            </span>
+
+            <span>Visit Storefront</span>
+          </Link>
         </nav>
 
         <div className="admin-sidebar-footer">
