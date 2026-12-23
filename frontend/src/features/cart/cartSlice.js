@@ -18,19 +18,14 @@ const cartSlice = createSlice({
       }
 
       // only can contain items from 1 restaurant
-      if (
-        state.restaurantId &&
-        state.restaurantId !== restaurantId
-      ) {
+      if (state.restaurantId && state.restaurantId !== restaurantId) {
         console.warn("Cart contains items from another restaurant.");
         return;
       }
 
       state.restaurantId = restaurantId;
 
-      const existingItem = state.items.find(
-        (item) => item.id === menu.id
-      );
+      const existingItem = state.items.find((item) => item.id === menu.id);
 
       if (existingItem) {
         existingItem.quantity += 1;
@@ -43,26 +38,22 @@ const cartSlice = createSlice({
     },
 
     increaseQuantity: (state, action) => {
-      const item = state.items.find(
-        (item) => item.id === action.payload
-      );
+      const item = state.items.find((item) => item.id === action.payload);
 
-      if (item) item.quantity += 1;
+      if (item && item.quantity < 99) {
+        item.quantity += 1;
+      }
     },
 
     decreaseQuantity: (state, action) => {
-      const item = state.items.find(
-        (item) => item.id === action.payload
-      );
+      const item = state.items.find((item) => item.id === action.payload);
 
       if (!item) return;
 
       item.quantity -= 1;
 
       if (item.quantity <= 0) {
-        state.items = state.items.filter(
-          (item) => item.id !== action.payload
-        );
+        state.items = state.items.filter((item) => item.id !== action.payload);
       }
 
       if (state.items.length === 0) {
@@ -71,9 +62,7 @@ const cartSlice = createSlice({
     },
 
     removeFromCart: (state, action) => {
-      state.items = state.items.filter(
-        (item) => item.id !== action.payload
-      );
+      state.items = state.items.filter((item) => item.id !== action.payload);
 
       if (state.items.length === 0) {
         state.restaurantId = null;
@@ -98,15 +87,12 @@ export const {
 export const selectCartItems = (state) => state.cart.items;
 
 export const selectCartCount = (state) =>
-  state.cart.items.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  state.cart.items.reduce((total, item) => total + item.quantity, 0);
 
 export const selectCartTotal = (state) =>
   state.cart.items.reduce(
     (total, item) => total + item.price * item.quantity,
-    0
+    0,
   );
 
 export default cartSlice.reducer;

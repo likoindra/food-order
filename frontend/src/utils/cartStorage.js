@@ -1,4 +1,3 @@
-
 const CART_STORAGE_KEY = "foodorder_cart_v1";
 
 const createEmptyCart = () => ({
@@ -6,15 +5,19 @@ const createEmptyCart = () => ({
   restaurantId: null,
 });
 
+const MAX_QUANTITY = 99;
+
 const isValidCartItem = (item) => {
   return (
     item &&
     typeof item.id === "string" &&
     typeof item.name === "string" &&
+    typeof item.restaurantId === "string" &&
     Number.isFinite(Number(item.price)) &&
     Number(item.price) >= 0 &&
     Number.isInteger(item.quantity) &&
-    item.quantity > 0
+    item.quantity > 0 &&
+    item.quantity <= MAX_QUANTITY
   );
 };
 
@@ -37,29 +40,32 @@ export const loadCartFromStorage = () => {
       return createEmptyCart();
     }
 
-    const items = parsedCart.items
-      .filter(isValidCartItem)
-      .map((item) => ({
-        id: item.id,
-        name: item.name,
-        description: item.description || "",
-        price: Number(item.price),
-        image: item.image || null,
-        quantity: item.quantity,
-      }));
+    const items = parsedCart.items.filter(isValidCartItem).map((item) => ({
+      id: item.id,
+      restaurantId: item.restaurantId,
+      name: item.name,
+      description: item.description || "",
+      price: Number(item.price),
+      image: item.image || null,
+      quantity: item.quantity,
+    }));
+
+    const uniqueItemIds = new Set(items.map((item) => item.id));
 
     if (
-      items.length > 0 &&
-      typeof parsedCart.restaurantId !== "string"
+      uniqueItemIds.size !== items.length ||
+      items.some((item) => item.restaurantId !== parsedCart.restaurantId)
     ) {
+      return createEmptyCart();
+    }
+
+    if (items.length > 0 && typeof parsedCart.restaurantId !== "string") {
       return createEmptyCart();
     }
 
     return {
       items,
-      restaurantId: items.length > 0
-        ? parsedCart.restaurantId
-        : null,
+      restaurantId: items.length > 0 ? parsedCart.restaurantId : null,
     };
   } catch (error) {
     console.error("Failed to load cart:", error);
@@ -73,6 +79,7 @@ export const saveCartToStorage = (cart) => {
       restaurantId: cart.restaurantId,
       items: cart.items.map((item) => ({
         id: item.id,
+        restaurantId: item.restaurantId,
         name: item.name,
         description: item.description || "",
         price: Number(item.price),
@@ -81,10 +88,7 @@ export const saveCartToStorage = (cart) => {
       })),
     };
 
-    localStorage.setItem(
-      CART_STORAGE_KEY,
-      JSON.stringify(safeCart)
-    );
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(safeCart));
   } catch (error) {
     console.error("Failed to save cart:", error);
   }

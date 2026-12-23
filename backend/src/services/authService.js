@@ -24,25 +24,55 @@ const registerUser = async ({ name, email, password, phone }) => {
   // Hash password before saving to database
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
 
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      passwordHash,
-      phone: phone || null,
-      role: "CUSTOMER",
-    },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      phone: true,
-      role: true,
-      createdAt: true,
-    },
-  });
+  try {
+    const user = await prisma.user.create({
+      data: {
+        name,
+        email,
+        passwordHash,
+        phone: phone || null,
+        role: "CUSTOMER",
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        phone: true,
+        role: true,
+        createdAt: true,
+      },
+    });
 
-  return user;
+    return user;
+  } catch (error) {
+    if (error.code === "P2002") {
+      const conflictError = new Error("Email is already registered");
+      conflictError.statusCode = 409;
+      throw conflictError;
+    }
+
+    throw error;
+  }
+
+  // const user = await prisma.user.create({
+  //   data: {
+  //     name,
+  //     email,
+  //     passwordHash,
+  //     phone: phone || null,
+  //     role: "CUSTOMER",
+  //   },
+  //   select: {
+  //     id: true,
+  //     name: true,
+  //     email: true,
+  //     phone: true,
+  //     role: true,
+  //     createdAt: true,
+  //   },
+  // });
+
+  // return user;
 };
 
 const loginUser = async ({ email, password }) => {
@@ -145,8 +175,13 @@ const logoutUser = async (token) => {
 const getTokenExpiration = (token) => {
   const decoded = jwt.decode(token);
 
-  if (!decoded.exp) {
-    throw new Error("Invalid refresh token");
+  // if (!decoded.exp) {
+  //   throw new Error("Invalid refresh token");
+  // }
+  if (!decoded?.exp) {
+    const error = new Error("Invalid refresh token");
+    error.statusCode = 401;
+    throw error;
   }
 
   return new Date(decoded.exp * 1000);
@@ -160,7 +195,10 @@ const refreshAccessToken = async (token) => {
   let decoded;
 
   try {
-    decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET);
+    // decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET);
+    decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET, {
+      algorithms: ["HS256"],
+    });
   } catch (error) {
     const authError = new Error(
       error.name === "TokenExpiredError"
@@ -181,7 +219,7 @@ const refreshAccessToken = async (token) => {
 
   const oldTokenHash = hashToken(token);
 
-  // Find refresh token in database 
+  // Find refresh token in database
   const storedToken = await prisma.refreshToken.findUnique({
     where: {
       tokenHash: oldTokenHash,

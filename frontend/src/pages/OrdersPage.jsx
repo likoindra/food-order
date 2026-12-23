@@ -17,7 +17,7 @@ export default function OrdersPage() {
     totalPages: 0,
   });
 
-  console.log(pagination.totalItems, 'Check total items')
+  // console.log(pagination.totalItems, "Check total items");
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -55,13 +55,26 @@ export default function OrdersPage() {
           ...response.pagination,
         }));
       } catch (err) {
-        if (err.name === "CanceledError") return;
+        if (err.name === "CanceledError" || err.code === "ERR_CANCELED") {
+          return;
+        }
 
-        setError(
-          err.response?.data?.message ||
-            err.message ||
-            "Unable to load orders.",
-        );
+        if (!err.response) {
+          setError(
+            "Unable to connect to the server. Please check your internet connection.",
+          );
+        } else if (err.response.status >= 500) {
+          setError(
+            "Something went wrong on our server. Please try again later.",
+          );
+        } else if (err.response.status === 401) {
+          setError("Your session may have expired. Please sign in again.");
+        } else {
+          setError(
+            err.response.data?.message ||
+              "Unable to load orders. Please try again.",
+          );
+        }
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);

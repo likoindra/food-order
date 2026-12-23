@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-// import api from "../services/api";
 import OrderStatus from "../components/order/OrderStatus";
 import "../styles/pages/order-detail.css";
 import OrderStatusTimeline from "../components/order/OrderStatusTimeline";
@@ -27,11 +26,9 @@ export default function OrderDetailsPage() {
         setNotFound(false);
         setOrder(null);
 
-        // const response = await api.get(`/orders/${orderId}`, {
-        //   signal: controller.signal,
-        // });
-
-        const response = await getOrderById(orderId, { signal: controller.signal });
+        const response = await getOrderById(orderId, {
+          signal: controller.signal,
+        });
 
         if (!response.success || !response.data) {
           throw new Error("Failed to retrieve order details.");
@@ -39,15 +36,34 @@ export default function OrderDetailsPage() {
 
         setOrder(response.data);
       } catch (err) {
-        if (controller.signal.aborted) return;
+        if (
+          controller.signal.aborted ||
+          err.name === "CanceledError" ||
+          err.code === "ERR_CANCELED"
+        ) {
+          return;
+        }
 
         if (err.response?.status === 404) {
           setNotFound(true);
+        } else if (!err.response) {
+          setError(
+            "Unable to connect to the server. Please check your internet connection.",
+          );
+        } else if (err.response.status === 401) {
+          setError("Your session may have expired. Please sign in again.");
+        } else if (err.response.status >= 500) {
+          setError(
+            "Something went wrong on our server. Please try again later.",
+          );
+        } else if (err.response.status === 400) {
+          setError("Invalid request. Please check your input.");
+        } else if (err.response.status === 403) {
+          setError("You do not have permission to access these orders.");
         } else {
           setError(
-            err.response?.message ||
-              err.message ||
-              "Unable to load order details.",
+            err.response.data?.message ||
+              "Unable to load order details. Please try again.",
           );
         }
       } finally {

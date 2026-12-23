@@ -6,7 +6,7 @@ const {
   clearRefreshCookieOptions,
 } = require("../utils/cookieUtils");
 
-const register = async (req, res) => {
+const register = async (req, res, next) => {
   try {
     const validation = registerSchema.safeParse(req.body);
 
@@ -26,17 +26,18 @@ const register = async (req, res) => {
       data: user,
     });
   } catch (error) {
-    console.error("Register error:", error.message);
+    // console.error("Register error:", error.message);
 
-    return res.status(error.statusCode || 500).json({
-      success: false,
-      message:
-        error.statusCode === 409 ? error.message : "Failed to register user",
-    });
+    // return res.status(error.statusCode || 500).json({
+    //   success: false,
+    //   message:
+    //     error.statusCode === 409 ? error.message : "Failed to register user",
+    // });
+    return next(error);
   }
 };
 
-const login = async (req, res) => {
+const login = async (req, res, next) => {
   try {
     const validation = loginSchema.safeParse(req.body);
 
@@ -60,19 +61,20 @@ const login = async (req, res) => {
       data: responseData,
     });
   } catch (error) {
-    console.error("Login error:", error.message);
+    // console.error("Login error:", error.message);
 
-    return res.status(error.statusCode || 500).json({
-      success: false,
-      message:
-        error.statusCode === 401 || error.statusCode === 403
-          ? error.message
-          : "Failed to login",
-    });
+    // return res.status(error.statusCode || 500).json({
+    //   success: false,
+    //   message:
+    //     error.statusCode === 401 || error.statusCode === 403
+    //       ? error.message
+    //       : "Failed to login",
+    // });
+    return next(error);
   }
 };
 
-const logout = async (req, res) => {
+const logout = async (req, res, next) => {
   try {
     const refreshToken = req.cookies.refreshToken;
 
@@ -88,12 +90,13 @@ const logout = async (req, res) => {
       message: "Logout successful",
     });
   } catch (error) {
-    console.error("Logout error:", error.message);
+    // console.error("Logout error:", error.message);
 
-    return res.status(500).json({
-      success: false,
-      message: "Failed to logout",
-    });
+    // return res.status(500).json({
+    //   success: false,
+    //   message: "Failed to logout",
+    // });
+    return next(error);
   }
 };
 

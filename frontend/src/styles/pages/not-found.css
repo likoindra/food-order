@@ -1,0 +1,378 @@
+
+.not-found-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(39, 105, 83, 0.08),
+      transparent 35%
+    ),
+    #f8faf9;
+}
+
+.not-found-container {
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+/* Illustration */
+
+.not-found-illustration {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.not-found-number {
+  position: absolute;
+  z-index: 1;
+  font-size: clamp(100px, 15vw, 180px);
+  font-weight: 900;
+  letter-spacing: -12px;
+  color: rgba(23, 63, 53, 0.08);
+  user-select: none;
+}
+
+.not-found-planet {
+  position: relative;
+  z-index: 2;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #286b55, #173f35);
+  box-shadow:
+    inset -20px -15px 35px rgba(0, 0, 0, 0.2),
+    0 25px 50px rgba(23, 63, 53, 0.2);
+  animation: planet-float 5s ease-in-out infinite;
+}
+
+.not-found-planet::before {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  top: 28px;
+  right: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.planet-crater {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: rgba(10, 40, 32, 0.2);
+  box-shadow: inset 2px 3px 5px rgba(0, 0, 0, 0.12);
+}
+
+.crater-one {
+  width: 25px;
+  height: 25px;
+  top: 45px;
+  left: 35px;
+}
+
+.crater-two {
+  width: 15px;
+  height: 15px;
+  right: 35px;
+  bottom: 45px;
+}
+
+.crater-three {
+  width: 10px;
+  height: 10px;
+  bottom: 35px;
+  left: 65px;
+}
+
+/* Planet orbit */
+
+.not-found-orbit {
+  position: absolute;
+  width: 290px;
+  height: 100px;
+  border: 2px solid rgba(39, 105, 83, 0.2);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+
+.orbit-one {
+  animation: orbit-rotate 12s linear infinite;
+}
+
+.orbit-two {
+  width: 330px;
+  height: 130px;
+  border-color: rgba(39, 105, 83, 0.1);
+  transform: rotate(35deg);
+}
+
+/* Floating stars */
+
+.not-found-floating-star {
+  position: absolute;
+  z-index: 3;
+  color: #e3a93c;
+  animation: star-float 3s ease-in-out infinite;
+}
+
+.star-one {
+  top: 65px;
+  left: 18%;
+  font-size: 32px;
+}
+
+.star-two {
+  top: 100px;
+  right: 15%;
+  font-size: 40px;
+  animation-delay: 0.8s;
+}
+
+.star-three {
+  bottom: 65px;
+  right: 22%;
+  font-size: 24px;
+  animation-delay: 1.5s;
+}
+
+/* Content */
+
+.not-found-content {
+  max-width: 440px;
+}
+
+.not-found-eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #287456;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.not-found-content h1 {
+  margin: 0 0 20px;
+  color: #173f35;
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.not-found-content h1 span {
+  display: block;
+  color: #287456;
+}
+
+.not-found-content p {
+  max-width: 400px;
+  margin: 0;
+  color: #718078;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Buttons */
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.not-found-home-button,
+.not-found-back-button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.not-found-home-button {
+  color: #fff;
+  background: #173f35;
+  box-shadow: 0 8px 18px rgba(23, 63, 53, 0.15);
+}
+
+.not-found-home-button:hover {
+  background: #24634f;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(23, 63, 53, 0.2);
+}
+
+.not-found-back-button {
+  color: #173f35;
+  background: #fff;
+  border-color: #dce6e0;
+}
+
+.not-found-back-button:hover {
+  background: #edf4ef;
+  transform: translateY(-3px);
+}
+
+.not-found-home-button:focus-visible,
+.not-found-back-button:focus-visible {
+  outline: 3px solid #e3a93c;
+  outline-offset: 4px;
+}
+
+/* Footer */
+
+.not-found-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 40px;
+  color: #89968f;
+  font-size: 12px;
+}
+
+.not-found-footer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e3a93c;
+}
+
+/* Animations */
+
+@keyframes planet-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes star-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-rotate {
+  from {
+    transform: rotate(-30deg);
+  }
+
+  to {
+    transform: rotate(330deg);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .not-found-page {
+    padding: 40px 20px;
+  }
+
+  .not-found-container {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .not-found-illustration {
+    min-height: 300px;
+  }
+
+  .not-found-content {
+    margin: 0 auto;
+  }
+
+  .not-found-content p {
+    margin: 0 auto;
+  }
+
+  .not-found-actions {
+    justify-content: center;
+  }
+
+  .not-found-footer {
+    justify-content: center;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 420px) {
+  .not-found-illustration {
+    min-height: 250px;
+  }
+
+  .not-found-planet {
+    width: 145px;
+    height: 145px;
+  }
+
+  .not-found-orbit {
+    width: 240px;
+    height: 85px;
+  }
+
+  .orbit-two {
+    width: 270px;
+    height: 105px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+  }
+
+  .not-found-home-button,
+  .not-found-back-button {
+    width: 100%;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-planet,
+  .not-found-floating-star,
+  .not-found-orbit {
+    animation: none;
+  }
+
+  .not-found-home-button,
+  .not-found-back-button {
+    transition: none;
+  }
+}

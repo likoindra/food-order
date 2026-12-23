@@ -47,14 +47,14 @@ router.patch(
 );
 
 // Temporary RBAC testing endpoint
-router.get("/test", (req, res) => {
-  return res.status(200).json({
-    success: true,
-    message: "Admin access granted",
-    data: {
-      user: req.user,
-    },
-  });
-});
+// router.get("/test", (req, res) => {
+//   return res.status(200).json({
+//     success: true,
+//     message: "Admin access granted",
+//     data: {
+//       user: req.user,
+//     },
+//   });
+// });
 
 module.exports = router;

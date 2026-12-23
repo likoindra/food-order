@@ -24,9 +24,11 @@ import AdminRoute from "./components/auth/AdminRoute";
 import PageLoader from "./components/common/PageLoader";
 import AdminLayout from "./components/layout/AdminLayout";
 // import UnauthorizedPage from "./pages/UnauthorizePage";
+import ErrorBoundary from "./components/common/ErrorBoundary";
 
 import HomePage from "./pages/HomePage";
 import CartPage from "./pages/CartPage";
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 // const HomePage = lazy(() => import("./pages/HomePage"));
 const RestaurantPage = lazy(() => import("./pages/RestaurantPage"));
@@ -89,6 +91,12 @@ function HomeRoute() {
   return <HomePage />;
 }
 
+// function ErrorTest() {
+//   throw new Error("Simulated render error for ErrorBoundary testing");
+
+//   return <div>This should never be rendered.</div>;
+// }
+
 function AppContent() {
   const location = useLocation();
 
@@ -103,6 +111,7 @@ function AppContent() {
 
       {/* <Navbar /> */}
       <main>
+        {/* <ErrorTest /> */}
         {/* add suspense */}
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -145,6 +154,8 @@ function AppContent() {
                 <Route path="menus" element={<AdminMenusPage />} />
               </Route>
             </Route>
+
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>
@@ -156,7 +167,9 @@ function AppContent() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppContent />
+      <ErrorBoundary>
+        <AppContent />
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }

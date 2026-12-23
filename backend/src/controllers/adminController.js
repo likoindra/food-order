@@ -7,14 +7,13 @@ const {
   updateOrderStatusSchema,
 } = require("../validators/orderValidator");
 
-
 const {
   createRestaurantSchema,
   updateRestaurantSchema,
   updateRestaurantStatusSchema,
 } = require("../validators/restaurantValidator");
 
-const getDashboardStats = async (req, res) => {
+const getDashboardStats = async (req, res, next) => {
   try {
     const dashboardData = await adminService.getDashboardStats();
 
@@ -23,16 +22,17 @@ const getDashboardStats = async (req, res) => {
       data: dashboardData,
     });
   } catch (error) {
-    console.error("Get admin dashboard error:", error);
+    // console.error("Get admin dashboard error:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Failed to retrieve dashboard statistics",
-    });
+    // return res.status(500).json({
+    //   success: false,
+    //   message: "Failed to retrieve dashboard statistics",
+    // });
+    return next(error);
   }
 };
 
-const getAdminOrders = async (req, res) => {
+const getAdminOrders = async (req, res, next) => {
   try {
     const validation = adminOrderQuerySchema.safeParse(req.query);
 
@@ -52,16 +52,17 @@ const getAdminOrders = async (req, res) => {
       pagination: result.pagination,
     });
   } catch (error) {
-    console.error("Get admin orders error:", error);
+    // console.error("Get admin orders error:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Failed to retrieve orders",
-    });
+    // return res.status(500).json({
+    //   success: false,
+    //   message: "Failed to retrieve orders",
+    // });
+    return next(error);
   }
 };
 
-const getAdminOrderById = async (req, res) => {
+const getAdminOrderById = async (req, res, next) => {
   try {
     const order = await orderService.findAdminOrderById(req.params.orderId);
 
@@ -70,16 +71,17 @@ const getAdminOrderById = async (req, res) => {
       data: order,
     });
   } catch (error) {
-    console.error("Get admin order detail error:", error);
+    // console.error("Get admin order detail error:", error);
 
-    return res.status(error.status || 500).json({
-      success: false,
-      message: error.status ? error.message : "Failed to retrieve order detail",
-    });
+    // return res.status(error.status || 500).json({
+    //   success: false,
+    //   message: error.status ? error.message : "Failed to retrieve order detail",
+    // });
+    return next(error);
   }
 };
 
-const updateAdminOrderStatus = async (req, res) => {
+const updateAdminOrderStatus = async (req, res, next) => {
   try {
     const validation = updateOrderStatusSchema.safeParse(req.body);
 
@@ -102,17 +104,17 @@ const updateAdminOrderStatus = async (req, res) => {
       data: updatedOrder,
     });
   } catch (error) {
-    console.error("Update admin order status error:", error);
+    // console.error("Update admin order status error:", error);
 
-    return res.status(error.status || 500).json({
-      success: false,
-      message: error.status ? error.message : "Failed to update order status",
-    });
+    // return res.status(error.status || 500).json({
+    //   success: false,
+    //   message: error.status ? error.message : "Failed to update order status",
+    // });
+    return next(error);
   }
 };
 
-
-const getAdminRestaurants = async (req, res) => {
+const getAdminRestaurants = async (req, res, next) => {
   try {
     const restaurants = await restaurantService.findAllForAdmin();
 
@@ -121,16 +123,17 @@ const getAdminRestaurants = async (req, res) => {
       data: restaurants,
     });
   } catch (error) {
-    console.error("Get admin restaurants error:", error);
+    // console.error("Get admin restaurants error:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Failed to retrieve restaurants",
-    });
+    // return res.status(500).json({
+    //   success: false,
+    //   message: "Failed to retrieve restaurants",
+    // });
+    return next(error);
   }
 };
 
-const createAdminRestaurant = async (req, res) => {
+const createAdminRestaurant = async (req, res, next) => {
   try {
     const validation = createRestaurantSchema.safeParse(req.body);
 
@@ -143,7 +146,7 @@ const createAdminRestaurant = async (req, res) => {
     }
 
     const restaurant = await restaurantService.createRestaurant(
-      validation.data
+      validation.data,
     );
 
     return res.status(201).json({
@@ -152,16 +155,17 @@ const createAdminRestaurant = async (req, res) => {
       data: restaurant,
     });
   } catch (error) {
-    console.error("Create admin restaurant error:", error);
+    // console.error("Create admin restaurant error:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Failed to create restaurant",
-    });
+    // return res.status(500).json({
+    //   success: false,
+    //   message: "Failed to create restaurant",
+    // });
+    return next(error);
   }
 };
 
-const updateAdminRestaurant = async (req, res) => {
+const updateAdminRestaurant = async (req, res, next) => {
   try {
     const validation = updateRestaurantSchema.safeParse(req.body);
 
@@ -175,7 +179,7 @@ const updateAdminRestaurant = async (req, res) => {
 
     const restaurant = await restaurantService.updateRestaurant(
       req.params.id,
-      validation.data
+      validation.data,
     );
 
     return res.status(200).json({
@@ -184,18 +188,17 @@ const updateAdminRestaurant = async (req, res) => {
       data: restaurant,
     });
   } catch (error) {
-    console.error("Update admin restaurant error:", error);
+    // console.error("Update admin restaurant error:", error);
 
-    return res.status(error.statusCode || 500).json({
-      success: false,
-      message: error.statusCode
-        ? error.message
-        : "Failed to update restaurant",
-    });
+    // return res.status(error.statusCode || 500).json({
+    //   success: false,
+    //   message: error.statusCode ? error.message : "Failed to update restaurant",
+    // });
+    return next(error);
   }
 };
 
-const updateAdminRestaurantStatus = async (req, res) => {
+const updateAdminRestaurantStatus = async (req, res, next) => {
   try {
     const validation = updateRestaurantStatusSchema.safeParse(req.body);
 
@@ -209,7 +212,7 @@ const updateAdminRestaurantStatus = async (req, res) => {
 
     const restaurant = await restaurantService.updateRestaurantStatus(
       req.params.id,
-      validation.data.isActive
+      validation.data.isActive,
     );
 
     return res.status(200).json({
@@ -218,17 +221,17 @@ const updateAdminRestaurantStatus = async (req, res) => {
       data: restaurant,
     });
   } catch (error) {
-    console.error("Update admin restaurant status error:", error);
+    // console.error("Update admin restaurant status error:", error);
 
-    return res.status(error.statusCode || 500).json({
-      success: false,
-      message: error.statusCode
-        ? error.message
-        : "Failed to update restaurant status",
-    });
+    // return res.status(error.statusCode || 500).json({
+    //   success: false,
+    //   message: error.statusCode
+    //     ? error.message
+    //     : "Failed to update restaurant status",
+    // });
+    return next(error);
   }
 };
-
 
 module.exports = {
   getDashboardStats,
@@ -238,5 +241,5 @@ module.exports = {
   getAdminRestaurants,
   createAdminRestaurant,
   updateAdminRestaurant,
-  updateAdminRestaurantStatus
+  updateAdminRestaurantStatus,
 };

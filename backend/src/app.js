@@ -53,6 +53,10 @@ app.use(cookieParser());
 
 app.use(morgan("dev"));
 
+// app.use(
+//   morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"),
+// );
+
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -82,14 +86,43 @@ app.use((req, res) => {
 //   });
 // });
 
+// app.use((error, req, res, next) => {
+//   console.error(error);
+
+//   if (res.headersSent) {
+//     return next(error);
+//   }
+
+//   const statusCode = error.statusCode || error.status || 500;
+
+//   const isProduction = process.env.NODE_ENV === "production";
+
+//   const message =
+//     statusCode >= 500 && isProduction
+//       ? "Internal server error"
+//       : error.message || "Internal server error";
+
+//   res.status(statusCode).json({
+//     success: false,
+//     message: message,
+//   });
+// });
+
 app.use((error, req, res, next) => {
-  console.error(error);
+  console.error("Unhandled application error:", error);
 
   if (res.headersSent) {
     return next(error);
   }
 
-  const statusCode = error.statusCode || error.status || 500;
+  const rawStatusCode = error.statusCode || error.status;
+
+  const statusCode =
+    Number.isInteger(rawStatusCode) &&
+    rawStatusCode >= 400 &&
+    rawStatusCode <= 599
+      ? rawStatusCode
+      : 500;
 
   const isProduction = process.env.NODE_ENV === "production";
 
@@ -98,9 +131,9 @@ app.use((error, req, res, next) => {
       ? "Internal server error"
       : error.message || "Internal server error";
 
-  res.status(statusCode).json({
+  return res.status(statusCode).json({
     success: false,
-    message: message,
+    message,
   });
 });
 

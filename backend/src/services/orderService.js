@@ -324,7 +324,7 @@ async function findOrderById(orderId, user) {
 async function findAllOrders({ page = 1, limit = 10, user }) {
   const skip = (page - 1) * limit;
 
-  console.log("Pagination:", { page, limit, skip });
+  // console.log("Pagination:", { page, limit, skip });
 
   // admin bisa melihat semua order, user hanya bisa melihat ordernya sendiri
   const where = user.role === "ADMIN" ? {} : { userId: user.id };

@@ -1,10 +1,10 @@
+
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 
 import { setCredentials } from "../../features/auth/authSlice";
-// import api from "../../services/api";
 
 import AuthLayout from "../../components/auth/AuthLayout";
 import Input from "../../components/common/Input";
@@ -14,6 +14,7 @@ import {
   authContainerVariants,
   authItemVariants,
 } from "../../animations/authAnimations";
+
 import { login } from "../../services/authService";
 
 const LoginPage = () => {
@@ -28,8 +29,10 @@ const LoginPage = () => {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
-  const registrationSuccess = location.state?.registrationSuccess === true;
+  const registrationSuccess =
+    location.state?.registrationSuccess === true;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -39,9 +42,36 @@ const LoginPage = () => {
       [name]: value,
     }));
 
+    setFieldErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+
     if (error) {
       setError("");
     }
+  };
+
+  const validateForm = () => {
+    const errors = {};
+
+    const email = form.email.trim();
+
+    if (!email) {
+      errors.email = "Email address is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.email = "Please enter a valid email address.";
+    } else if (email.length > 255) {
+      errors.email = "Email must not exceed 255 characters.";
+    }
+
+    if (!form.password) {
+      errors.password = "Password is required.";
+    } else if (form.password.length > 72) {
+      errors.password = "Password must not exceed 72 characters.";
+    }
+
+    return errors;
   };
 
   const handleSubmit = async (event) => {
@@ -49,16 +79,25 @@ const LoginPage = () => {
 
     if (loading) return;
 
-    setLoading(true);
     setError("");
 
+    const validationErrors = validateForm();
+
+    setFieldErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
+    setLoading(true);
+
     try {
-      const response = await login(form);
+      const response = await login({
+        email: form.email.trim(),
+        password: form.password,
+      });
 
       const { user, accessToken } = response.data;
-
-      console.log("Login user:", user);
-      console.log("Login role:", user?.role);
 
       dispatch(
         setCredentials({
@@ -72,10 +111,10 @@ const LoginPage = () => {
       } else {
         navigate("/", { replace: true });
       }
-      console.log("[LoginPage] Navigating to:", user?.role === "ADMIN" ? "/admin" : "/");
     } catch (error) {
       setError(
-        error.response?.data?.message || "Login failed. Please try again.",
+        error.response?.data?.message ||
+          "Login failed. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -143,6 +182,7 @@ const LoginPage = () => {
       <motion.form
         className="auth-form"
         onSubmit={handleSubmit}
+        noValidate
         variants={authContainerVariants}
         initial="hidden"
         animate="visible"
@@ -159,6 +199,7 @@ const LoginPage = () => {
             autoComplete="email"
             required
             disabled={loading}
+            error={fieldErrors.email}
           />
         </motion.div>
 
@@ -174,6 +215,7 @@ const LoginPage = () => {
             autoComplete="current-password"
             required
             disabled={loading}
+            error={fieldErrors.password}
           />
         </motion.div>
 

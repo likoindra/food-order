@@ -1,4 +1,3 @@
-
 const { z } = require("zod");
 
 const ORDER_STATUSES = [
@@ -26,8 +25,9 @@ const createOrderSchema = z.object({
         quantity: z
           .number()
           .int("Quantity must be an integer")
-          .positive("Quantity must be greater than zero"),
-      })
+          .positive("Quantity must be greater than zero")
+          .max(99, "Maximum quantity per menu is 99"),
+      }),
     )
     .min(1, "Order must contain at least one item"),
 });

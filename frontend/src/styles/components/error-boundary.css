@@ -1,0 +1,159 @@
+
+.error-boundary-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(39, 105, 83, 0.09),
+      transparent 45%
+    ),
+    #f8faf9;
+}
+
+.error-boundary-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 36px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e6eee9;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(23, 63, 53, 0.07);
+  animation: error-card-appear 0.4s ease-out;
+}
+
+.error-boundary-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  color: #fff;
+  background: #d97757;
+  font-size: 38px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(217, 119, 87, 0.2);
+}
+
+.error-boundary-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #287456;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.error-boundary-card h1 {
+  margin: 0 0 14px;
+  color: #173f35;
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.error-boundary-card p {
+  margin: 0 auto;
+  max-width: 390px;
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.error-boundary-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.error-boundary-retry,
+.error-boundary-home {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.error-boundary-retry {
+  color: #fff;
+  background: #173f35;
+}
+
+.error-boundary-retry:hover {
+  background: #24634f;
+  transform: translateY(-2px);
+}
+
+.error-boundary-home {
+  color: #173f35;
+  background: #fff;
+  border-color: #dce6e0;
+}
+
+.error-boundary-home:hover {
+  background: #edf4ef;
+  transform: translateY(-2px);
+}
+
+.error-boundary-retry:focus-visible,
+.error-boundary-home:focus-visible {
+  outline: 3px solid #e3a93c;
+  outline-offset: 4px;
+}
+
+@keyframes error-card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .error-boundary-card {
+    padding: 36px 22px;
+  }
+
+  .error-boundary-actions {
+    flex-direction: column;
+  }
+
+  .error-boundary-retry,
+  .error-boundary-home {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-boundary-card {
+    animation: none;
+  }
+
+  .error-boundary-retry,
+  .error-boundary-home {
+    transition: none;
+  }
+}

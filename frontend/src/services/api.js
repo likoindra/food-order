@@ -1,9 +1,5 @@
-
 import axios from "axios";
-import {
-  clearCredentials,
-  setCredentials,
-} from "../features/auth/authSlice";
+import { clearCredentials, setCredentials } from "../features/auth/authSlice";
 
 const API_BASE_URL = process.env.API_BASE_URL || "/api";
 
@@ -112,9 +108,13 @@ api.interceptors.response.use(
 
     const requestUrl = originalRequest.url || "";
 
-    const isAuthEndpoint = authEndpoints.some((endpoint) =>
-      requestUrl.includes(endpoint),
-    );
+    // const isAuthEndpoint = authEndpoints.some((endpoint) =>
+    //   requestUrl.includes(endpoint),
+    // );
+
+    const requestPath = requestUrl.split("?")[0];
+
+    const isAuthEndpoint = authEndpoints.includes(requestPath);
 
     if (isAuthEndpoint || originalRequest._retry) {
       return Promise.reject(error);
@@ -126,8 +126,7 @@ api.interceptors.response.use(
       const data = await refreshSession();
 
       originalRequest.headers = originalRequest.headers || {};
-      originalRequest.headers.Authorization =
-        `Bearer ${data.accessToken}`;
+      originalRequest.headers.Authorization = `Bearer ${data.accessToken}`;
 
       return api(originalRequest);
     } catch (refreshError) {

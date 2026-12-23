@@ -182,15 +182,6 @@ export default function CheckoutPage() {
       if (!order?.id) {
         throw new Error("The server response did not contain a valid order.");
       }
-
-      // Clear the cart only after receiving a confirmed order.
-      dispatch(clearCart());
-
-      sessionStorage.removeItem(CHECKOUT_ATTEMPT_KEY);
-
-      navigate("/order-success", {
-        state: { order },
-      });
     } catch (error) {
       console.error("Create order failed:", error);
 
@@ -213,6 +204,15 @@ export default function CheckoutPage() {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
+
+    // Clear the cart only after receiving a confirmed order.
+    dispatch(clearCart());
+
+    sessionStorage.removeItem(CHECKOUT_ATTEMPT_KEY);
+
+    navigate("/order-success", {
+      state: { order },
+    });
   };
 
   if (items.length === 0) {

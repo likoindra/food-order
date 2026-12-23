@@ -1,8 +1,8 @@
-// const formatPrice = (price) =>
-//   `Rp${Number(price).toLocaleString("id-ID")}`;
 
 import { memo } from "react";
 import { formatCurrency } from "../../utils/formatCurrency";
+
+const MAX_QUANTITY = 99;
 
 function CartItem({ item, onDecrease, onIncrease, onRemove }) {
   return (
@@ -17,16 +17,18 @@ function CartItem({ item, onDecrease, onIncrease, onRemove }) {
           <button
             type="button"
             onClick={() => onDecrease(item.id)}
+            disabled={item.quantity <= 1}
             aria-label={`Decrease ${item.name} quantity`}
           >
             −
           </button>
 
-          <span>{item.quantity}</span>
+          <span aria-live="polite">{item.quantity}</span>
 
           <button
             type="button"
             onClick={() => onIncrease(item.id)}
+            disabled={item.quantity >= MAX_QUANTITY}
             aria-label={`Increase ${item.name} quantity`}
           >
             +
@@ -38,6 +40,7 @@ function CartItem({ item, onDecrease, onIncrease, onRemove }) {
         type="button"
         className="remove-button"
         onClick={() => onRemove(item.id)}
+        aria-label={`Remove ${item.name} from cart`}
       >
         Remove
       </button>
@@ -46,40 +49,3 @@ function CartItem({ item, onDecrease, onIncrease, onRemove }) {
 }
 
 export default memo(CartItem);
-
-// export default function CartItem({ item, onDecrease, onIncrease, onRemove }) {
-//   return (
-//     <article className="cart-item">
-//       <img src={item.image} alt={item.name} />
-
-//       <div className="cart-item-info">
-//         <h3>{item.name}</h3>
-//         <strong>{formatCurrency(item.price)}</strong>
-
-//         <div className="quantity-control">
-//           <button
-//             type="button"
-//             onClick={onDecrease}
-//             aria-label={`Decrease ${item.name} quantity`}
-//           >
-//             −
-//           </button>
-
-//           <span>{item.quantity}</span>
-
-//           <button
-//             type="button"
-//             onClick={onIncrease}
-//             aria-label={`Increase ${item.name} quantity`}
-//           >
-//             +
-//           </button>
-//         </div>
-//       </div>
-
-//       <button type="button" className="remove-button" onClick={onRemove}>
-//         Remove
-//       </button>
-//     </article>
-//   );
-// }

@@ -9,7 +9,7 @@ const generateAccessToken = (user) => {
     },
     process.env.JWT_ACCESS_SECRET,
     {
-      expiresIn: process.env.JWT_ACCESS_EXPIRES_IN || "30s",
+      expiresIn: process.env.JWT_ACCESS_EXPIRES_IN || "15m",
       algorithm: "HS256",
     },
   );

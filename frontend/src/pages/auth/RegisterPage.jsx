@@ -1,41 +1,17 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-
-// import api from "../../services/api";
 
 import AuthLayout from "../../components/auth/AuthLayout";
 import Input from "../../components/common/Input";
 import Button from "../../components/common/Button";
 
-// const formVariants = {
-//   hidden: {},
-//   visible: {
-//     transition: {
-//       staggerChildren: 0.1,
-//     },
-//   },
-// };
-
-// const fieldVariants = {
-//   hidden: {
-//     opacity: 0,
-//     y: 16,
-//   },
-//   visible: {
-//     opacity: 1,
-//     y: 0,
-//     transition: {
-//       duration: 0.4,
-//       ease: "easeOut",
-//     },
-//   },
-// };
-
 import {
   authContainerVariants,
   authItemVariants,
 } from "../../animations/authAnimations";
+
 import { register } from "../../services/authService";
 
 const RegisterPage = () => {
@@ -51,18 +27,87 @@ const RegisterPage = () => {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    setForm((prev) => ({
-      ...prev,
+    const updatedForm = {
+      ...form,
       [name]: value,
-    }));
+    };
 
-    if (error) {
-      setError("");
+    setForm(updatedForm);
+    setError("");
+
+    setFieldErrors((previous) => {
+      const updatedErrors = { ...previous };
+
+      delete updatedErrors[name];
+
+      if (name === "password" || name === "confirmPassword") {
+        if (
+          updatedForm.confirmPassword &&
+          updatedForm.password !== updatedForm.confirmPassword
+        ) {
+          updatedErrors.confirmPassword = "Passwords do not match.";
+        } else {
+          delete updatedErrors.confirmPassword;
+        }
+      }
+
+      return updatedErrors;
+    });
+  };
+
+  const validateForm = () => {
+    const errors = {};
+
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const phone = form.phone.trim();
+    const password = form.password;
+    const confirmPassword = form.confirmPassword;
+
+    if (!name) {
+      errors.name = "Full name is required.";
+    } else if (name.length < 2) {
+      errors.name = "Name must contain at least 2 characters.";
+    } else if (name.length > 100) {
+      errors.name = "Name must not exceed 100 characters.";
     }
+
+    if (!email) {
+      errors.email = "Email address is required.";
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+      errors.email = "Please enter a valid email address.";
+    } else if (email.length > 255) {
+      errors.email = "Email must not exceed 255 characters.";
+    }
+
+    if (!phone) {
+      errors.phone = "Phone number is required.";
+    } else if (phone.length > 20) {
+      errors.phone = "Phone number must not exceed 20 characters.";
+    }
+
+    if (!password) {
+      errors.password = "Password is required.";
+    } else if (password.length < 8) {
+      errors.password = "Password must contain at least 8 characters.";
+    } else if (password.length > 72) {
+      errors.password = "Password must not exceed 72 characters.";
+    }
+
+    if (!confirmPassword) {
+      errors.confirmPassword = "Please confirm your password.";
+    } else if (password !== confirmPassword) {
+      errors.confirmPassword = "Passwords do not match.";
+    }
+
+    return errors;
   };
 
   const handleSubmit = async (event) => {
@@ -72,8 +117,11 @@ const RegisterPage = () => {
 
     setError("");
 
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match.");
+    const validationErrors = validateForm();
+
+    setFieldErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
       return;
     }
 
@@ -82,7 +130,9 @@ const RegisterPage = () => {
     try {
       const { confirmPassword, ...payload } = form;
 
-      // await api.post("/auth/register", payload);
+      payload.name = payload.name.trim();
+      payload.email = payload.email.trim();
+      payload.phone = payload.phone.trim();
 
       await register(payload);
 
@@ -93,10 +143,33 @@ const RegisterPage = () => {
         },
       });
     } catch (error) {
-      setError(
-        error.response?.data?.message ||
-          "Registration failed. Please try again.",
-      );
+      const responseData = error.response?.data;
+      const backendErrors = responseData?.errors;
+
+      if (backendErrors && typeof backendErrors === "object") {
+        const mappedErrors = {};
+
+        Object.entries(backendErrors).forEach(([field, messages]) => {
+          if (Array.isArray(messages) && messages.length > 0) {
+            mappedErrors[field] = messages[0];
+          }
+        });
+
+        if (Object.keys(mappedErrors).length > 0) {
+          setFieldErrors(mappedErrors);
+          setError("");
+        } else {
+          setError(
+            responseData?.message ||
+              "Registration failed. Please try again.",
+          );
+        }
+      } else {
+        setError(
+          responseData?.message ||
+            "Registration failed. Please try again.",
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -167,6 +240,7 @@ const RegisterPage = () => {
       <motion.form
         className="auth-form"
         onSubmit={handleSubmit}
+        noValidate
         variants={authContainerVariants}
         initial="hidden"
         animate="visible"
@@ -183,6 +257,7 @@ const RegisterPage = () => {
             autoComplete="name"
             required
             disabled={loading}
+            error={fieldErrors.name}
           />
         </motion.div>
 
@@ -198,6 +273,7 @@ const RegisterPage = () => {
             autoComplete="email"
             required
             disabled={loading}
+            error={fieldErrors.email}
           />
         </motion.div>
 
@@ -213,6 +289,7 @@ const RegisterPage = () => {
             autoComplete="tel"
             required
             disabled={loading}
+            error={fieldErrors.phone}
           />
         </motion.div>
 
@@ -228,6 +305,8 @@ const RegisterPage = () => {
             autoComplete="new-password"
             required
             disabled={loading}
+            error={fieldErrors.password}
+            hint="Use at least 8 characters."
           />
         </motion.div>
 
@@ -243,6 +322,7 @@ const RegisterPage = () => {
             autoComplete="new-password"
             required
             disabled={loading}
+            error={fieldErrors.confirmPassword}
           />
         </motion.div>
 
